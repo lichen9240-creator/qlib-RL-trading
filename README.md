@@ -1,7 +1,7 @@
 # Zhuojun 的 OPDS 优化与消融实验
 
 本实验基于小组的 `opds/experiment-20261118` 分支（提交 `73206d8`），用于优化 Qlib OPDS 订单执行模型、调整训练参数并开展消融实验。
-
+报告在 `Optimized/results/briefing`
 | 目录 | 用途 |
 | --- | --- |
 | [Vanilla/](Vanilla/) | 小组原实验的完整快照，包含代码、配置、固定订单、模型检查点和回测结果，作为比较基线。复现步骤见[原模型说明](Vanilla/README.md)。 |
