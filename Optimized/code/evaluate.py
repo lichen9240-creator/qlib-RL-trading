@@ -94,7 +94,7 @@ def expected_order_index():
 def metric_columns(frame):
     numeric = frame.select_dtypes(include="number")
     assert np.isfinite(numeric.to_numpy()).all(), "Non-finite backtest output"
-    assert frame["ffr"].between(0, 1 + 1e-8).all()
+    assert frame["ffr"].ge(0).all()
     assert frame["trade_cost"].ge(0).all()
     notional = frame["deal_amount"].abs() * frame["base_price"]
     assert notional.gt(0).all(), "Orders without a fill need separate fee handling"
@@ -176,6 +176,7 @@ def main():
         backtest(parsed)
         frame = pd.read_csv(output / "backtest_result.csv", index_col=[0, 1], parse_dates=[1]).sort_index()
         assert frame.index.is_unique and frame.index.equals(expected), "Test order identity mismatch"
+        assert frame["ffr"].le(1 + 1e-8).all(), "Unexpected overfill in the frozen benchmark"
         columns = metric_columns(frame)
         record = summarize(columns)
         record.update(label=label, iteration=iteration, seconds=round(perf_counter() - started, 3))

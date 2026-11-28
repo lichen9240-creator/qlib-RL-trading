@@ -11,6 +11,8 @@ def main():
          "pd.Series(self.data, index=self.index.tolist())"),
         ("rl/contrib/backtest.py", "pd.concat(record_list, 0)",
          "pd.concat(record_list, axis=0)"),
+        ("rl/contrib/backtest.py", "pd.concat([r[0] for r in res], 0)",
+         "pd.concat([r[0] for r in res], axis=0)"),
         ("rl/trainer/trainer.py", 'torch.load(ckpt_path, map_location="cpu")',
          'torch.load(ckpt_path, map_location="cpu", weights_only=False)'),
     ]
