@@ -1,0 +1,15 @@
+{
+  "pid": 33796,
+  "completed_iterations": 32,
+  "phase": "complete",
+  "max_iterations": 32,
+  "updated_at": "2026-11-26T10:54:38.705483+08:00",
+  "elapsed_seconds": 18096.94,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "current_iteration": 32,
+  "episode_counter_including_validation": 324608,
+  "last_iteration_seconds": 276.16,
+  "peak_tensor_mib": 835.03,
+  "training_seconds": 18095.93
+}

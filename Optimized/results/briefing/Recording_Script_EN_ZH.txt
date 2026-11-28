@@ -1,0 +1,46 @@
+Reinforcement Learning for Order Execution
+Zhuojun
+
+English recording script
+Estimated duration: 4 minutes 36 seconds, including brief slide transitions.
+Read only the paragraphs aloud. Slide titles and times are cues.
+
+Slide 1   0:00–0:34   Reinforcement learning for order execution
+Suppose we need to sell a large order before the market closes. Selling it in smaller pieces gives us a choice about timing, but every trade can incur a fee. Our question was whether a reinforcement learning agent could make better choices about when and how much to sell. We tested three changes to our original model.
+
+Slide 2   0:34–1:24   The execution experiment
+Our baseline, called Vanilla, uses a reinforcement learning algorithm called PPO. Every half hour, it decides how much of the order to sell. Our simpler benchmark, TWAP, spreads the order evenly over time. We trained on just over three thousand orders and used a separate validation set to select checkpoints. Before testing on the next market window, we locked those choices. Our main score gives each order equal weight and measures price advantage after fees. Higher is better. One basis point is one hundredth of a percent.
+
+Slide 3   1:24–2:20   What each change contributed
+We tested all eight combinations of three changes with seed forty-two. To measure each contribution, we kept the other two features on. B subtracts estimated fees from the training reward. Adding it improved the score by about one basis point. D tells the agent how each stock historically traded in different half-hour slots. Adding it lowered the score. F lets the agent give more weight to relevant observations from earlier in the day. It gave the largest gain. All three uncertainty intervals included zero, so we treated these results as a way to select a candidate.
+
+Slide 4   2:20–3:09   The result changed with the seed
+B plus F ranked first in the initial screen. We then compared it with Vanilla using three training seeds. In validation, it won with the original seed but lost with both new seeds. In the first quarter of twenty twenty-two, we tested the same six checkpoints on five hundred and twenty-two sell orders. This time B plus F won with two seeds and lost with one. Its average margin moved from minus one point two five to plus zero point nine two basis points.
+
+Slide 5   3:09–3:47   Order size changes the benchmark ranking
+How does that compare with simply spreading trades over time? On the average order, both learned policies beat TWAP after fees. All seven runs filled about ninety-nine point seven percent of their target quantities. When we gave larger orders more weight, TWAP came first. One stock accounted for sixty-four percent of the total target value, so large orders had much more influence on that comparison.
+
+Slide 6   3:47–4:36   A small gain, with substantial uncertainty
+Where did the small lead over Vanilla come from? Roughly half a basis point came from better execution prices and the rest from lower fees. When we resampled whole trading days, the interval ranged from a loss of almost six basis points to a gain of more than eight. Our conclusion is that fee-aware training and intraday attention helped on the average simulated order this quarter. The size and even the direction of that advantage still depend on the seed and the market window.
+
+────────────────────────────────────────────────────
+中文翻译
+以下译文与英文讲稿逐页对应，供排练参考。
+
+第 1 页   0:00–0:34   强化学习与订单执行
+假设我们要在收盘前卖出一笔大单。把它拆成小单，可以灵活选择成交时机，但每一笔成交都可能产生手续费。我们想知道，强化学习智能体能否更好地决定什么时候卖、每次卖多少。为此，我们对原模型做了三项改动。
+
+第 2 页   0:34–1:24   订单执行实验的设计
+基线模型叫 Vanilla，使用 PPO 强化学习算法，每半小时决定卖出多少。更简单的基准是 TWAP，也就是把订单沿时间均匀拆分。我们用三千多笔订单训练，在独立验证集上选择权重，并在进入后续测试窗口前锁定选择。主指标给每笔订单相同的权重，衡量扣除手续费后的价格优势，越高越好。一个基点等于百分之零点零一。
+
+第 3 页   1:24–2:20   三项改动分别带来了什么
+我们用随机种子 42 测试了三项改动的全部八种组合。衡量每一项的贡献时，保持另外两项开启。B 从训练奖励中扣除估算手续费，加入后得分提高约一个基点。D 提供每只股票在不同半小时时段的历史价格表现，加入后得分下降。F 让模型更重视当天较早时刻的相关信息，带来的提升最大。三项估计的区间都包含零，因此我们用这一轮结果筛选候选模型。
+
+第 4 页   2:20–3:09   随机种子改变了结果
+B 和 F 的组合在初筛中排名第一。随后，我们用三个训练种子把它与 Vanilla 比较。验证集上，它只在最初的种子上领先，在两个新种子上都落后。到了 2022 年第一季度，我们用已经选定的六个权重测试同一批 522 笔卖单。这次 B+F 两胜一负，平均差值由验证集的负 1.25 个基点变为样本外的正 0.92 个基点。
+
+第 5 页   3:09–3:47   订单规模影响基准策略的排名
+这些结果与按时间均匀拆单相比如何？按每笔订单等权计算，两种强化学习策略扣费后都优于 TWAP。七组回测的平均成交完成率都约为 99.7%。当我们给大单更高权重时，TWAP 排在第一位。一只股票占到总目标金额的 64%，因此大单对这一口径的影响更大。
+
+第 6 页   3:47–4:36   小幅改善仍有较大不确定性
+相对 Vanilla 的小幅优势来自哪里？约半个基点来自成交价格改善，其余来自费用节省。按整个交易日重抽样后，区间从落后近六个基点延伸到领先八个多基点。我们的结论是，将扣费奖励和日内注意力结合起来，在这一季度提高了模拟订单的平均执行表现。但提升的幅度，甚至是否领先，仍然取决于训练种子和市场窗口。
