@@ -1,0 +1,12 @@
+{
+  "orders": 576,
+  "nonfinal_steps_with_at_least_1pct": 3164,
+  "with_duplicate": 696,
+  "orders_encountering_duplicates": 558,
+  "distinct_hist": {
+    "5": 2468,
+    "4": 558,
+    "2": 137,
+    "3": 1
+  }
+}

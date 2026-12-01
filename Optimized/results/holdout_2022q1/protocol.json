@@ -1,0 +1,83 @@
+{
+  "start": "2022-01-01",
+  "end": "2022-03-31 14:55:00",
+  "stocks": [
+    "SH600000",
+    "SH600004",
+    "SH600010",
+    "SH600011",
+    "SH600015",
+    "SH600016",
+    "SH600018",
+    "SH600019",
+    "SH600023"
+  ],
+  "orders_seed": 1234,
+  "models": {
+    "vanilla_42": {
+      "epoch": 12,
+      "checkpoint": "models/checkpoints/012.pth",
+      "sha256": "14465a528c5011048372609940b38f17070c25e85ab67ea5ca0631c368693ae2",
+      "config": "configs/train_opds.yml",
+      "config_sha256": "dc61686b831b131276f65e64bdadab25a623c8e9b1a235c38a83255b5ceabe30",
+      "validation_net_bps": -9.185726002878535
+    },
+    "bf_42": {
+      "epoch": 20,
+      "checkpoint": "runs/combo_bf_42/outputs/checkpoints/020.pth",
+      "sha256": "749a8e0f3822b808f38359bb1bbbf0bd4ae15052a77d03b72da683e0daba6159",
+      "config": "runs/combo_bf_42/train_opds.yml",
+      "config_sha256": "ee3f73a118c09bf6c4a25103b3fd57e6729550cd1e28a21f2a829227eb3081c1",
+      "validation_net_bps": -6.787293674540775
+    },
+    "vanilla_43": {
+      "epoch": 12,
+      "checkpoint": "runs/confirm_baseline_43/outputs/checkpoints/012.pth",
+      "sha256": "f0377c1f17d61a03c2f9748d34898e8a32acda49f57ed80bb0a25114d8a23324",
+      "config": "runs/confirm_baseline_43/train_opds.yml",
+      "config_sha256": "e6a0de886e95bb2a57e2b3036247be707f99396c0971a285d48ff39d2f5bf63a",
+      "validation_net_bps": -7.553274985814543
+    },
+    "bf_43": {
+      "epoch": 32,
+      "checkpoint": "runs/confirm_bf_43/outputs/checkpoints/032.pth",
+      "sha256": "072baab1ff88f91840182da994de4652737ec5f7e254042e65f69ed56f77a96e",
+      "config": "runs/confirm_bf_43/train_opds.yml",
+      "config_sha256": "f05bd7dfdf2ded39ef34f04eebbd85159723030eda4d5e85ba41933955932970",
+      "validation_net_bps": -11.137434062502596
+    },
+    "vanilla_44": {
+      "epoch": 24,
+      "checkpoint": "runs/confirm_baseline_44/outputs/checkpoints/024.pth",
+      "sha256": "1c7de35308f4fa8e9ea2794a24672aec7632ed4700d0cb93b28baea5c4a06a3f",
+      "config": "runs/confirm_baseline_44/train_opds.yml",
+      "config_sha256": "d7f288da80ccd5ef34984744e693fef574b7272483e0ad94fdd4eb4531ded506",
+      "validation_net_bps": -8.593139681365958
+    },
+    "bf_44": {
+      "epoch": 12,
+      "checkpoint": "runs/confirm_bf_44/outputs/checkpoints/012.pth",
+      "sha256": "daff750f3d3c4ff8332d7ed47d304ddde7504a1c04b596fdc033588a654600d3",
+      "config": "runs/confirm_bf_44/train_opds.yml",
+      "config_sha256": "fdb3d41e7deb4074e68302a8612e2ab33ede1e0b105f586956d782b7e11a0240",
+      "validation_net_bps": -11.160127554885106
+    }
+  },
+  "normalization_sha256": {
+    "price_mean.npy": "54c0b2c72eeceadebe8465d00bfbaa087f99e909cc2e29617b9a8fa5db2e6279",
+    "price_std.npy": "1ce712c72d20f87dc7d6db5eae26e81cf736d0707c4c8f3d5d27436a65985805",
+    "price_vmax.npy": "e8e0676a13d88137e0c90a058ba3a6fe8939e3c53e1a6055bac617ede3a63fb3",
+    "price_vmin.npy": "2336a4d3d18d90ce2d2b1a88d1b2fe9fb29b71335f1e1b55a725f74006ff46b4",
+    "volume_mean.npy": "2d555ca62b33dfd5f0ce1a2375633bd22e453a8c1b57701a1c30890b4dbc2625",
+    "volume_std.npy": "f725422ca44c9747caa12224d67177f5c1ca167bc786b0da062ce06edfde938e",
+    "volume_vmax.npy": "22a2d74a8893ee46d700cfb70cf8ea83b41d10d04e875c535ca40d9b0e5da707",
+    "volume_vmin.npy": "ff3e8bb43bbadf9af9aeaf9479cf51feefe5fd60edfacaaf0ceed663403417ab"
+  },
+  "validation_orders_sha256": "8641d4eb3a571192012a6c67f410755632bd83a9589f1f8ecc4155678480aee7",
+  "primary": "Equal order mean net PA (bp), per-seed BF minus Vanilla, then equal seed mean.",
+  "market_templates_sha256": {
+    "backtest_opds.yml": "f6694ff378dc12220495695580ae33b101a8858b6b9457a5862ac3804842bfdb",
+    "backtest_twap.yml": "07e228d524ad52316f72dc15431976b0be8d1e8522cb8a95a8b3a336a1684319",
+    "pickle_data.yml": "70b16443251ad059ea2d4b0f3a2fb285a74e01d81ba43343f64005ad0da0b3b6"
+  }
+}

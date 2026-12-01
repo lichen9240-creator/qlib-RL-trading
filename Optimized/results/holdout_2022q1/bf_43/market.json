@@ -1,0 +1,22 @@
+{
+  "order_file": "E:/HKU/Sem1/ARIN7101/Final/qlib-RL-trading/Optimized/data/holdout_2022q1/orders.pkl",
+  "start_time": "9:30",
+  "end_time": "14:54",
+  "data_granularity": "5min",
+  "qlib": {
+    "provider_uri_5min": "./data/bin/"
+  },
+  "exchange": {
+    "open_cost": 0.0005,
+    "close_cost": 0.0015,
+    "min_cost": 5.0,
+    "trade_unit": 100.0,
+    "cash_limit": null,
+    "deal_price": [
+      "$close",
+      "$close"
+    ],
+    "limit_threshold": null,
+    "volume_threshold": null
+  }
+}

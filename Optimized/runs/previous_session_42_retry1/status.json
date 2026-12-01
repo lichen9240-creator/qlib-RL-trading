@@ -1,0 +1,27 @@
+{
+  "pid": 604,
+  "completed_iterations": 32,
+  "phase": "complete",
+  "max_iterations": 32,
+  "updated_at": "2026-11-24T18:30:34.410963+08:00",
+  "elapsed_seconds": 22116.6,
+  "history_coverage": {
+    "train": {
+      "orders": 3249,
+      "with_history": 3240,
+      "without_history": 9
+    },
+    "valid": {
+      "orders": 576,
+      "with_history": 576,
+      "without_history": 0
+    }
+  },
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "current_iteration": 32,
+  "episode_counter_including_validation": 324608,
+  "last_iteration_seconds": 295.47,
+  "peak_tensor_mib": 1109.45,
+  "training_seconds": 22115.59
+}
