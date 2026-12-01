@@ -1,0 +1,24 @@
+concurrency: 1
+data_granularity: 5min
+end_time: '14:54'
+exchange:
+  deal_price:
+  - $close
+  - $close
+  limit_threshold: null
+  volume_threshold: null
+generate_report: false
+order_file: E:/HKU/Sem1/ARIN7101/Final/qlib-RL-trading/Optimized/data/holdout_2022q1/orders.pkl
+output_dir: E:/HKU/Sem1/ARIN7101/Final/qlib-RL-trading/Optimized/results/holdout_2022q1/twap
+qlib:
+  provider_uri_5min: ./data/bin/
+start_time: '9:30'
+strategies:
+  1day:
+    class: TWAPStrategy
+    kwargs: {}
+    module_path: qlib.contrib.strategy.rule_strategy
+  30min:
+    class: TWAPStrategy
+    kwargs: {}
+    module_path: qlib.contrib.strategy.rule_strategy

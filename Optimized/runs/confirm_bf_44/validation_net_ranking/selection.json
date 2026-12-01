@@ -1,0 +1,24 @@
+{
+  "orders_sha256": "8641d4eb3a571192012a6c67f410755632bd83a9589f1f8ecc4155678480aee7",
+  "train_config_sha256": "fdb3d41e7deb4074e68302a8612e2ab33ede1e0b105f586956d782b7e11a0240",
+  "orders": 576,
+  "best": {
+    "checkpoint": "E:/HKU/Sem1/ARIN7101/Final/qlib-RL-trading/Optimized/runs/confirm_bf_44/outputs/checkpoints/012.pth",
+    "sha256": "daff750f3d3c4ff8332d7ed47d304ddde7504a1c04b596fdc033588a654600d3",
+    "orders": 576,
+    "mean_ffr": 0.9972661023417034,
+    "zero_fill_orders": 0,
+    "twap_mean_ffr": 0.9972661023417037,
+    "twap_zero_fill_orders": 0,
+    "overfilled_orders": 1,
+    "twap_overfilled_orders": 1,
+    "mean_pa_bps_on_fills": 3.845640906474605,
+    "mean_fee_bps_on_fills": 15.005768461359711,
+    "mean_net_gain_vs_twap_bps": 14.608633063626355,
+    "weighted_net_gain_vs_twap_bps": 20.723930008400263
+  },
+  "training_notional_tercile_cutoffs": [
+    73480.31770833333,
+    176126.92187499988
+  ]
+}
